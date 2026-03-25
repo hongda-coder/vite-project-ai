@@ -19,6 +19,29 @@
         <el-form-item prop="phone">
           <el-input v-model="registerForm.phone" placeholder="请输入手机号" prefix-icon="Phone" />
         </el-form-item>
+        <el-form-item prop="nickname">
+          <el-input v-model="registerForm.nickname" placeholder="请输入昵称" prefix-icon="UserFilled" />
+        </el-form-item>
+        <el-form-item prop="gender">
+          <el-radio-group v-model="registerForm.gender" size="small">
+            <el-radio label="男">男</el-radio>
+            <el-radio label="女">女</el-radio>
+            <el-radio label="其他">其他</el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item prop="region">
+          <el-input v-model="registerForm.region" placeholder="请输入地区" prefix-icon="Location" />
+        </el-form-item>
+        <el-form-item prop="birthday">
+          <el-date-picker
+            v-model="registerForm.birthday"
+            type="date"
+            placeholder="请选择生日"
+            format="YYYY-MM-DD"
+            value-format="YYYY-MM-DD"
+            size="small"
+          />
+        </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="handleRegister" :loading="loading" style="width: 100%">注册</el-button>
         </el-form-item>
@@ -37,7 +60,7 @@
 import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { register } from '../../mock/api'
+import { register } from '@/mock/api'
 
 const router = useRouter()
 
@@ -48,7 +71,11 @@ const registerForm = reactive({
   username: '',
   password: '',
   confirmPassword: '',
-  phone: ''
+  phone: '',
+  nickname: '',
+  gender: '',
+  region: '',
+  birthday: ''
 })
 
 const validatePassword = (_rule: any, value: any, callback: any) => {
@@ -89,7 +116,8 @@ const rules = {
   ],
   password: [{ required: true, validator: validatePassword, trigger: 'blur' }],
   confirmPassword: [{ required: true, validator: validateConfirmPassword, trigger: 'blur' }],
-  phone: [{ required: true, validator: validatePhone, trigger: 'blur' }]
+  phone: [{ required: true, validator: validatePhone, trigger: 'blur' }],
+  nickname: [{ required: true, message: '请输入昵称', trigger: 'blur' }]
 }
 
 const handleRegister = async () => {
@@ -101,7 +129,11 @@ const handleRegister = async () => {
     await register({
       username: registerForm.username,
       password: registerForm.password,
-      phone: registerForm.phone
+      phone: registerForm.phone,
+      nickname: registerForm.nickname,
+      gender: registerForm.gender as '男' | '女' | '其他',
+      region: registerForm.region,
+      birthday: registerForm.birthday
     })
     ElMessage.success('注册成功，请登录')
     router.push('/login')

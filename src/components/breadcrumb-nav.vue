@@ -1,31 +1,5 @@
 <template>
   <div class="breadcrumb-nav">
-    <div class="breadcrumb-row">
-      <el-breadcrumb separator="/">
-        <el-breadcrumb-item :to="{ path: '/dashboard' }">首页</el-breadcrumb-item>
-        <el-breadcrumb-item>{{ currentTitle }}</el-breadcrumb-item>
-      </el-breadcrumb>
-      <div class="actions">
-        <el-tooltip content="刷新当前页" placement="top">
-          <el-button circle @click="refreshCurrent">
-            <el-icon><RefreshRight /></el-icon>
-          </el-button>
-        </el-tooltip>
-        <el-dropdown @command="handleTabCommand">
-          <el-button>
-            标签操作
-            <el-icon class="el-icon--right"><ArrowDown /></el-icon>
-          </el-button>
-          <template #dropdown>
-            <el-dropdown-menu>
-              <el-dropdown-item command="closeOthers">关闭其他</el-dropdown-item>
-              <el-dropdown-item command="closeAll">关闭全部</el-dropdown-item>
-            </el-dropdown-menu>
-          </template>
-        </el-dropdown>
-      </div>
-    </div>
-
     <div class="tab-row">
       <el-tag
         v-for="item in visitedTabs"
@@ -40,13 +14,30 @@
         {{ item.title }}
       </el-tag>
     </div>
+    <div class="breadcrumb-row">
+      <div class="actions">
+        <el-dropdown @command="handleTabCommand" size="small">
+          <el-button size="small">
+            更多
+            <el-icon class="el-icon--right"><ArrowDown /></el-icon>
+          </el-button>
+          <template #dropdown>
+            <el-dropdown-menu>
+              <el-dropdown-item command="closeOthers">关闭其他</el-dropdown-item>
+              <el-dropdown-item command="closeAll">关闭全部</el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
+      </div>
+    </div>
+  
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ArrowDown, RefreshRight } from '@element-plus/icons-vue'
+import { ArrowDown } from '@element-plus/icons-vue'
 
 interface VisitedTab {
   path: string
@@ -134,13 +125,13 @@ watch(
 <style scoped lang="scss">
 .breadcrumb-nav {
   width: 100%;
-
+  display: flex;
+  justify-content: space-between;
   .breadcrumb-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 12px;
   }
 
   .actions {

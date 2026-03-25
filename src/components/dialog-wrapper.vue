@@ -4,7 +4,7 @@
       <slot />
     </div>
     <div class="footer">
-      <el-button v-if="!hideCancelButton" @click="emit('close')">取消</el-button>
+      <el-button v-if="!hideCancelButton" @click="emit('close')">取消2</el-button>
       <el-button v-if="!hideConfirmButton" type="primary" @click="emit('confirm')">确定</el-button>
     </div>
   </div>

@@ -24,16 +24,12 @@
         <el-radio label="暂停营业">暂停营业</el-radio>
       </el-radio-group>
     </el-form-item>
-    <el-form-item>
-      <el-button @click="props.onClose?.()">取消</el-button>
-      <el-button type="primary" @click="submit">保存</el-button>
-    </el-form-item>
   </el-form>
 </template>
 
 <script setup lang="ts">
 import { reactive } from 'vue'
-import type { Store } from '../../../types'
+import type { Store } from '@/types'
 
 type StoreFormPayload = Omit<Store, 'id'>
 
