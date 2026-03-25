@@ -1,13 +1,27 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useUserStore } from '../stores/user'
 import AdminLayout from '../layout/admin-layout.vue'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
     {
+      path: '/login',
+      name: 'login',
+      meta: { title: '登录', requiresAuth: false },
+      component: () => import('../views/login-view/index.vue'),
+    },
+    {
+      path: '/register',
+      name: 'register',
+      meta: { title: '注册', requiresAuth: false },
+      component: () => import('../views/register-view/index.vue'),
+    },
+    {
       path: '/',
       component: AdminLayout,
       redirect: '/dashboard',
+      meta: { requiresAuth: true },
       children: [
         {
           path: 'dashboard',
@@ -54,6 +68,19 @@ const router = createRouter({
       ],
     },
   ],
+})
+
+router.beforeEach((to, _from, next) => {
+  const userStore = useUserStore()
+  const requiresAuth = to.meta.requiresAuth !== false
+
+  if (requiresAuth && !userStore.isLoggedIn) {
+    next('/login')
+  } else if ((to.path === '/login' || to.path === '/register') && userStore.isLoggedIn) {
+    next('/dashboard')
+  } else {
+    next()
+  }
 })
 
 export default router

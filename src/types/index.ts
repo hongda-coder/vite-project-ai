@@ -67,3 +67,26 @@ export interface DashboardStats {
   totalUsers: number
   inventoryWarningCount: number
 }
+
+export interface LoginRequest {
+  username: string
+  password: string
+}
+
+export interface RegisterRequest {
+  username: string
+  password: string
+  phone: string
+}
+
+export interface LoginResponse {
+  user: AuthUser
+  token: string
+}
+
+export interface AuthUser {
+  id: number
+  username: string
+  phone: string
+  role: 'admin' | 'user'
+}
