@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-import { modals } from '../utils/utils'
+import { modals } from '@/utils/utils'
 
 const getDialogStyle = (modal: Record<string, any>) => {
   const currentHeight = typeof modal.height === 'number' ? `${modal.height}px` : modal.height || '80%'
